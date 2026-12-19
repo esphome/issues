@@ -22,6 +22,7 @@ jobs:
           days-before-pr-close: -1
           days-before-issue-stale: 120
           days-before-issue-close: 14
+          operations-per-run: 500
           remove-stale-when-updated: true
           stale-issue-label: "stale"
           exempt-issue-labels: "not-stale"
