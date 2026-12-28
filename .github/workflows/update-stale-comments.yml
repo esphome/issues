@@ -1,0 +1,50 @@
+name: Update old stale comments
+
+# One-off: replace the old "Thank you for your contributions" stale comment on open
+# issues with the current stale-issue-message from stale.yml. Safe to run again.
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: List the comments that would change without editing them
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: lock
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DRY_RUN: ${{ inputs.dry-run }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Update comments
+        run: |
+          yq -r '.jobs.stale.steps[0].with."stale-issue-message"' .github/workflows/stale.yml > message.md
+          test -s message.md
+          old='This issue has been automatically marked as stale because it has not had'
+          edited=0
+          for number in $(gh issue list --state open --label stale --limit 5000 --json number --jq '.[].number'); do
+            ids=$(gh api --paginate "repos/$GH_REPO/issues/$number/comments" \
+              --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$old\"))) | .id")
+            for id in $ids; do
+              echo "#$number comment $id"
+              if [ "$DRY_RUN" != "true" ]; then
+                gh api -X PATCH "repos/$GH_REPO/issues/comments/$id" -F body=@message.md --silent
+                sleep 3
+              fi
+              edited=$((edited + 1))
+            done
+          done
+          echo "Comments matched: $edited (dry run: $DRY_RUN)" | tee -a "$GITHUB_STEP_SUMMARY"
