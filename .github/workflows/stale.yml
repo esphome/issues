@@ -28,10 +28,10 @@ jobs:
           exempt-issue-labels: "not-stale"
           stale-issue-message: |
             > [!WARNING]
-            > **ESPHome issues are now tracked in each project's own repository, not here.** Nobody follows
-            > the issues in this repository any more, so this one will be closed in 14 days.
-            >
-            > If the problem still happens on the latest ESPHome release, please open a new issue in the
-            > matching repository: [ESPHome](https://github.com/esphome/esphome/issues),
-            > [Device Builder](https://github.com/esphome/device-builder/issues) or
-            > [Documentation](https://github.com/esphome/esphome.io/issues).
+            > ESPHome issues have moved to each project's own repository, and nobody follows this one any more. This issue will be closed in 14 days.
+
+            If it still happens on the latest ESPHome release, please open a new issue in the matching repository:
+
+            - [ESPHome](https://github.com/esphome/esphome/issues)
+            - [Device Builder](https://github.com/esphome/device-builder/issues)
+            - [Documentation](https://github.com/esphome/esphome.io/issues)
