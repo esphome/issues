@@ -1,0 +1,35 @@
+name: Close new issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  close:
+    if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association) }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Comment, close and lock
+        run: |
+          gh issue comment "$NUMBER" --body-file - <<'MSG'
+          > [!WARNING]
+          > This repository no longer accepts new issues. Each ESPHome project now tracks its issues in its own repository, so this issue has been closed.
+
+          Please open it again in the matching repository, where the issue template asks for the information needed to solve it:
+
+          - [ESPHome](https://github.com/esphome/esphome/issues) – for compilation issues, runtime crashes and other core issues
+          - [Device Builder Dashboard](https://github.com/esphome/device-builder/issues) – for ESPHome Device Builder bugs
+          - [Documentation](https://github.com/esphome/esphome.io/issues) - for issues with the ESPHome website and documentation
+          - [Web server](https://github.com/esphome/esphome-webserver/issues) - for issues with the web page served by the device
+          - [aioesphomeapi](https://github.com/esphome/aioesphomeapi/issues) - Python API client issues
+          - [Home Assistant](https://github.com/home-assistant/core/issues) - For issues that come up inside Home Assistant while using ESPHome devices
+          MSG
+          gh issue close "$NUMBER" --reason "not planned"
+          gh issue lock "$NUMBER"
