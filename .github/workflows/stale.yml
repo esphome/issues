@@ -27,6 +27,10 @@ jobs:
           stale-issue-label: "stale"
           exempt-issue-labels: "not-stale"
           stale-issue-message: >
-            This issue has been automatically marked as stale because it has not had
-            recent activity. It will be closed if no further activity occurs. Thank you
-            for your contributions.
+            This issue tracker is discontinued and is no longer monitored, so this
+            issue has been marked as stale and will be closed in 14 days.
+            If the problem still happens on the latest ESPHome release, please open a
+            new issue in the matching repository: https://github.com/esphome/esphome/issues
+            for ESPHome itself, https://github.com/esphome/device-builder/issues for the
+            Device Builder dashboard, or https://github.com/esphome/esphome.io/issues
+            for the documentation.
