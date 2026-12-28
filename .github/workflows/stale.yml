@@ -28,7 +28,8 @@ jobs:
           exempt-issue-labels: "not-stale"
           stale-issue-message: |
             > [!WARNING]
-            > **This issue tracker is discontinued and nobody reads it.** This issue will be closed in 14 days.
+            > **ESPHome issues are now tracked in each project's own repository, not here.** Nobody follows
+            > the issues in this repository any more, so this one will be closed in 14 days.
             >
             > If the problem still happens on the latest ESPHome release, please open a new issue in the
             > matching repository: [ESPHome](https://github.com/esphome/esphome/issues),
