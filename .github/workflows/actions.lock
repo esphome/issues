@@ -4,7 +4,7 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/lock.yml':
-        - 'dessant/lock-threads@v3.0.0'
+        - 'dessant/lock-threads@v6.0.2'
     '.github/workflows/stale.yml':
         - 'actions/stale@v4.1.1'
     '.github/workflows/verify-lockfile.yml':
@@ -20,8 +20,8 @@ dependencies:
         commit: 'sha1-a20b814fb01b71def3bd6f56e7494d667ddf28da'
         owner_id: 44036562
         repo_id: 200437066
-    'dessant/lock-threads@v3.0.0':
-        ref: 'v3.0.0'
-        commit: 'sha1-e460dfeb36e731f3aeb214be6b0c9a9d9a67eda6'
+    'dessant/lock-threads@v6.0.2':
+        ref: 'v6.0.2'
+        commit: 'sha1-89ae32b08ed1a541efecbab17912962a5e38981c'
         owner_id: 7513068
         repo_id: 113918130
