@@ -7,12 +7,12 @@
 
 # ESPHome Discontinued Issue tracker
 
-This repository used to be the single issue tracker for all of ESPHome. Since July 2025, each ESPHome project
-tracks its own issues in its own repository, and new issues can no longer be opened here.
-
-The issues still open here are older reports that nobody is following any more. They are marked stale after
-120 days without activity and closed 14 days later. If a problem from one of them still happens on the latest
-ESPHome release, open a new issue in the matching repository below and link to the old one.
+> [!WARNING]
+> **This issue tracker is discontinued and nobody reads it.** New issues cannot be opened here, and the
+> old open ones close on their own after a few months without activity.
+>
+> Since July 2025 each ESPHome project tracks its own issues. If a problem still happens on the latest
+> ESPHome release, open a new issue in the matching repository below.
 
 - [ESPHome](https://github.com/esphome/esphome/issues) – for compilation issues, runtime crashes and other core issues
 - [Device Builder Dashboard](https://github.com/esphome/device-builder/issues) – for ESPHome Device Builder bugs
