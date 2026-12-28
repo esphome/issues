@@ -7,11 +7,17 @@
 
 # ESPHome Discontinued Issue tracker
 
-Issues are no longer accepted here, please use the relevant repository for your issue:
+This repository used to be the single issue tracker for all of ESPHome. Since July 2025, each ESPHome project
+tracks its own issues in its own repository, and new issues can no longer be opened here.
+
+The issues still open here are older reports that nobody is following any more. They are marked stale after
+120 days without activity and closed 14 days later. If a problem from one of them still happens on the latest
+ESPHome release, open a new issue in the matching repository below and link to the old one.
 
 - [ESPHome](https://github.com/esphome/esphome/issues) – for compilation issues, runtime crashes and other core issues
 - [Device Builder Dashboard](https://github.com/esphome/device-builder/issues) – for ESPHome Device Builder bugs
 - [Documentation](https://github.com/esphome/esphome.io/issues) - for issues with the ESPHome website and documentation
+- [Web server](https://github.com/esphome/esphome-webserver/issues) - for issues with the web page served by the device
 - [aioesphomeapi](https://github.com/esphome/aioesphomeapi/issues) - Python API client issues
 - [Home Assistant](https://github.com/home-assistant/core/issues) - For issues that come up inside Home Assistant while using ESPHome devices
 
