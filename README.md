@@ -17,11 +17,10 @@
 - [aioesphomeapi](https://github.com/esphome/aioesphomeapi/issues) - Python API client issues
 - [Home Assistant](https://github.com/home-assistant/core/issues) - For issues that come up inside Home Assistant while using ESPHome devices
 
-The core development team no longer monitors this repository. The issues here are only kept for historical reference, and any still open close on their own after a few months without activity.
-
-They were not moved to the new repositories because most of them were reported against releases that are years
-old, and many are already fixed or no longer apply. Moving them all would bury the current reports. If one still
-happens on the latest release, please open a new issue with current details and link to the old one.
+The core developers do not look at this repository often, and the issues here are mainly kept for reference. Many
+are about code that has since been removed or rewritten, such as the legacy dashboard. Inactive issues are marked
+stale and closed 14 days later; a reply only delays that, it does not get the issue looked at. If one still happens on
+the latest release, please open a new issue with current details in the matching repository and link to the old one.
 
 **Documentation:** https://esphome.io/
 
