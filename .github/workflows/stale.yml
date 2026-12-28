@@ -28,7 +28,7 @@ jobs:
           exempt-issue-labels: "not-stale"
           stale-issue-message: |
             > [!WARNING]
-            > ESPHome issues have moved to each project's own repository, and the core development team no longer monitors this one. This issue will be closed in 14 days.
+            > ESPHome issues have moved to each project's own repository, and the core development team no longer monitors this one. Issues here are only kept for historical reference, and this one will be closed in 14 days.
 
             If it still happens on the latest ESPHome release, please open a new issue in the matching repository:
 
