@@ -8,6 +8,8 @@ workflows:
         - 'dessant/lock-threads@v6.0.2'
     '.github/workflows/stale.yml':
         - 'actions/stale@v4.1.1'
+    '.github/workflows/update-stale-comments.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
 dependencies:
