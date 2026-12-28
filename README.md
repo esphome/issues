@@ -19,6 +19,10 @@
 
 The core development team no longer monitors this repository. The issues here are only kept for historical reference, and any still open close on their own after a few months without activity.
 
+They were not moved to the new repositories because most of them were reported against releases that are years
+old, and many are already fixed or no longer apply. Moving them all would bury the current reports. If one still
+happens on the latest release, please open a new issue with current details and link to the old one.
+
 **Documentation:** https://esphome.io/
 
 **Discord Chat:** https://discord.gg/KhAMKrd
