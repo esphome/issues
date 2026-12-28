@@ -26,11 +26,15 @@ jobs:
           remove-stale-when-updated: true
           stale-issue-label: "stale"
           exempt-issue-labels: "not-stale"
-          stale-issue-message: >
-            This issue tracker is discontinued and is no longer monitored, so this
-            issue has been marked as stale and will be closed in 14 days.
-            If the problem still happens on the latest ESPHome release, please open a
-            new issue in the matching repository: https://github.com/esphome/esphome/issues
-            for ESPHome itself, https://github.com/esphome/device-builder/issues for the
-            Device Builder dashboard, or https://github.com/esphome/esphome.io/issues
-            for the documentation.
+          stale-issue-message: |
+            > [!WARNING]
+            > ESPHome issues are now tracked in each project's own repository, and the core developers do not look at this one often. This issue will be closed in 14 days; a reply only delays that, it does not get the issue looked at.
+
+            Many reports here are about code that has since been removed or rewritten, such as the legacy dashboard. The old issue template also did not collect enough information to solve many problems, so a lot of these issues are stuck. A new issue on the current template has a much better chance of being solved. If this still happens on the latest ESPHome release, please open one in the matching repository and link to this one:
+
+            - [ESPHome](https://github.com/esphome/esphome/issues) – for compilation issues, runtime crashes and other core issues
+            - [Device Builder Dashboard](https://github.com/esphome/device-builder/issues) – for ESPHome Device Builder bugs
+            - [Documentation](https://github.com/esphome/esphome.io/issues) - for issues with the ESPHome website and documentation
+            - [Web server](https://github.com/esphome/esphome-webserver/issues) - for issues with the web page served by the device
+            - [aioesphomeapi](https://github.com/esphome/aioesphomeapi/issues) - Python API client issues
+            - [Home Assistant](https://github.com/home-assistant/core/issues) - For issues that come up inside Home Assistant while using ESPHome devices
