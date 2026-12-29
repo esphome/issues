@@ -1,7 +1,7 @@
 name: Update old stale comments
 
 # One-off: replace the old "Thank you for your contributions" stale comment on open
-# issues with the current stale-issue-message from stale.yml. Safe to run again.
+# issues (stale or not) with the current stale-issue-message from stale.yml. Safe to run again.
 on:
   workflow_dispatch:
     inputs:
@@ -35,7 +35,7 @@ jobs:
           test -s message.md
           old='This issue has been automatically marked as stale because it has not had'
           edited=0
-          for number in $(gh issue list --state open --label stale --limit 5000 --json number --jq '.[].number'); do
+          for number in $(gh issue list --state open --limit 5000 --json number --jq '.[].number'); do
             ids=$(gh api --paginate "repos/$GH_REPO/issues/$number/comments" \
               --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"$old\"))) | .id")
             for id in $ids; do
